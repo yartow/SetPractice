@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101218">
+  <title>Set oefenen</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+  <div id="app">
+    <header>
+      <div class="stat"><b id="sDeck">0</b><span>stapel</span></div>
+      <div class="stat"><b id="sSets">0</b><span>sets</span></div>
+      <div class="stat"><b id="sHints">0</b><span>hints</span></div>
+      <div class="stat" id="timerBox" hidden><b id="sTime">0:00</b><span>tijd</span></div>
+      <button id="openSettings" class="icon" aria-label="Instellingen">⚙︎</button>
+    </header>
+    <main id="board"></main>
+    <footer>
+      <div id="answers" aria-label="Antwoorden"></div>
+      <button id="noSet" class="primary">Geen set</button>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="settings" class="sheet">
+    <h2>Instellingen</h2>
+    <label class="row"><span>Timer<small>Toont de speeltijd</small></span><input type="checkbox" id="optTimer" role="switch"></label>
+    <label class="row"><span>Toon aantal sets<small>Eén antwoordknop per set</small></span><input type="checkbox" id="optCount" role="switch"></label>
+    <button id="reset" class="danger">Nieuw spel</button>
+    <button id="closeSettings" class="ghost">Sluiten</button>
+  </dialog>
+
+  <dialog id="confirm">
+    <h2>Huidig spel wissen?</h2>
+    <p>Je begint opnieuw met 81 kaarten.</p>
+    <button id="confirmYes" class="danger">Ja, nieuw spel</button>
+    <button id="confirmNo" class="ghost">Annuleren</button>
+  </dialog>
+
+  <dialog id="end">
+    <h2>Geen sets meer 🎉</h2>
+    <dl id="summary"></dl>
+    <button id="again" class="primary">Nieuw spel</button>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
