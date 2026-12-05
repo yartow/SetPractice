@@ -1,12 +1,13 @@
-// Verhoog VERSION bij elke wijziging, anders blijft de telefoon de oude bestanden gebruiken.
-const VERSION = 'set-v1';
+// Het versienummer staat in version.js.
+importScripts('version.js');
+const VERSION = `set-${self.APP_VERSION}`;
 const ASSETS = [
-  './', 'index.html', 'style.css', 'app.js', 'game.js', 'cards.js', 'manifest.webmanifest',
+  './', 'index.html', 'style.css', 'app.js', 'game.js', 'cards.js', 'version.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

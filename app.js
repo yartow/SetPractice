@@ -89,14 +89,17 @@ function renderAnswers() {
   };
   if (!settings.count) {
     box.replaceChildren(button(shown === null ? 'Toon een set' : 'Verberg set', () => {
-      if (!sets.length) return toast('Er ligt nu geen set.');
+      if (!sets.length) {
+        countEmptyHint();
+        return toast('Er ligt nu geen set.');
+      }
       toggleHint(0);
     }, shown !== null));
   } else if (!revealed) {
     // Dichtgeklapt, anders verraadt het aantal knoppen al of er een set ligt.
     box.replaceChildren(button('Toon antwoorden', () => {
       revealed = true;
-      if (!sets.length) countHint();
+      if (!sets.length) countEmptyHint();
       renderAnswers();
     }));
   } else if (!sets.length) {
@@ -116,6 +119,13 @@ function countHint() {
   game.hints++;
   persist();
   renderStats();
+}
+
+// "Er ligt geen set" telt als hint, maar maar een keer per tafel.
+function countEmptyHint() {
+  if (game.emptyHint === key(game.table)) return;
+  game.emptyHint = key(game.table);
+  countHint();
 }
 
 function toggleHint(i) {
@@ -158,9 +168,11 @@ async function onCard(card) {
 
   busy = true;
   const picked = selected;
+  const current = game; // kan tijdens de animatie vervangen worden door Nieuw spel
   if (isSet(...picked)) {
     buzz([20, 40, 20]);
     await animate(picked, 'good', 450);
+    if (game !== current) return;
     const before = game.table;
     if (game.seen.includes(key(picked))) game.hinted++;
     game.found++;
@@ -178,6 +190,7 @@ async function onCard(card) {
       .join('');
     toast(`<strong>Geen set</strong><ul>${rows}</ul>`, 'bad');
     await animate(picked, 'bad', 550);
+    if (game !== current) return;
     selected = [];
     busy = false;
     paint();
@@ -270,10 +283,11 @@ for (const [id, name] of [['optTimer', 'timer'], ['optCount', 'count']]) {
 }
 
 $('defs').innerHTML = patternDefs();
+$('version').textContent = `Versie ${self.APP_VERSION}`;
 tableChanged();
 
 if (new URLSearchParams(location.search).has('debug')) {
   window.__game = { get state() { return game; }, sets: () => findAllSets(game.table), refresh: tableChanged };
 }
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
