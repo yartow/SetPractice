@@ -14,7 +14,7 @@ De app heeft HTTPS nodig voor installeren en offline gebruik, bijvoorbeeld via G
 2. Repository → Settings → Pages → Deploy from a branch → `main` / root.
 3. Open de Pages-URL in Chrome op je telefoon → menu ⋮ → **App installeren**.
 
-Na een wijziging: verhoog `VERSION` in `sw.js` en open de app twee keer.
+Na een wijziging: verhoog het nummer in `version.js` en open de app twee keer.
 
 ## Spelregels in de app
 - Tik drie kaarten aan; de app controleert meteen en legt uit wat er niet klopt.
