@@ -8,13 +8,27 @@ Solo Set oefenen als PWA. Geen dependencies, geen build-stap.
 
 Voeg `?debug` toe aan de URL voor `window.__game` in de console.
 
-## Op de telefoon (Android)
+## Op de telefoon
 De app heeft HTTPS nodig voor installeren en offline gebruik, bijvoorbeeld via GitHub Pages:
 1. Zet deze map in een GitHub-repository.
 2. Repository → Settings → Pages → Deploy from a branch → `main` / root.
-3. Open de Pages-URL in Chrome op je telefoon → menu ⋮ → **App installeren**.
 
-Na een wijziging: verhoog het nummer in `version.js` en open de app twee keer.
+Na een wijziging: verhoog het nummer in `version.js`. Open de app daarna twee keer en sluit hem tussendoor
+helemaal af (wegvegen uit de recente apps); alleen wegwisselen is niet genoeg.
+
+### Android
+Open de Pages-URL in Chrome → menu ⋮ → **App installeren**.
+
+### iPhone
+Safari toont geen installatieknop; je voegt de app zelf toe:
+1. Open de Pages-URL in **Safari**.
+2. Tik op de deelknop (vierkant met pijl omhoog). Zie je die niet, tik dan eerst op **⋯**.
+3. Kies **Zet op beginscherm**.
+4. Staat er een schakelaar **Open als webapp**, laat die aan.
+5. Tik op **Voeg toe**.
+
+Open de app de eerste keer met internet, daarna werkt hij ook offline. Trillen werkt niet op de iPhone.
+De app op het beginscherm kan een eigen opslag hebben, los van Safari.
 
 ## Spelregels in de app
 - Tik drie kaarten aan; de app controleert meteen en legt uit wat er niet klopt.
